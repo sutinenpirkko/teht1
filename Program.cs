@@ -3,6 +3,7 @@
 // pirkko.sutinen@sasky.fi
 
 using System;
+using System.Runtime.InteropServices;
 
 namespace tehtävä1
 {
@@ -10,20 +11,28 @@ namespace tehtävä1
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Mikä sinun nimesi on?");
-            string nimi = Console.ReadLine();
-            Console.WriteLine("Minä ikäinen olet?");
-            string ika = Console.ReadLine();
+            int i = 1;
             bool tulos;
             int iika;
-            tulos = int.TryParse(ika, out iika);
-            if(tulos)
-            {
-                Console.WriteLine($"Ajattele {nimi.ToUpper()}, vuonna 2031 olet jo {ika + 10} vuotta vanha");
-            }
-            else
-            {
-                Console.WriteLine("Anna ikä numerona");
+
+            Console.WriteLine("Mikä sinun nimesi on?");
+            string nimi = Console.ReadLine();
+
+            while (i == 1) {
+                Console.WriteLine("Minä ikäinen olet?");
+                string ika = Console.ReadLine();
+
+                tulos = int.TryParse(ika, out iika);
+
+                if(tulos)
+                {
+                    Console.WriteLine($"Ajattele {nimi.ToUpper()}, vuonna 2031 olet jo {iika + 10} vuotta vanha");
+                    i = 0;
+                }
+                else
+                {
+                    Console.WriteLine("Anna ikä numerona");
+                }
             }
         }
     }
